@@ -2,9 +2,9 @@
 
 A web-based job portal project that allows recruiters to publish vacancies and enables job seekers to search and apply for opportunities. The platform also includes dashboard functionality for both user types to manage activity and track engagement.
 
-## Overview
+## About
 
-This project was built as a practical full-stack web application for recruitment workflows. It brings together employer-side job posting and candidate-side job discovery in a single portal experience.
+This project was built as a practical recruitment platform that brings together employer-side job posting and candidate-side job discovery in one workflow. It is positioned as a student full-stack project demonstrating database-backed user flows and role-based portal behavior.
 
 ## Core Features
 
@@ -19,6 +19,17 @@ This project was built as a practical full-stack web application for recruitment
 - SQL
 - MySQL
 - Adobe Dreamweaver
+
+## Local Setup
+
+To run the project locally, place the repository inside a PHP server environment such as XAMPP, WAMP, or MAMP and configure the database connection in `db.connect.php`.
+
+Typical local workflow:
+
+1. Import the required database into MySQL.
+2. Update database credentials in `db.connect.php`.
+3. Serve the project through your local PHP server.
+4. Open `index.php` in the browser.
 
 ## Project Goal
 
