@@ -1,43 +1,29 @@
-# Online Career Portal
+# CareerHub — Modern Secure PHP 8.3 Career Portal
 
-A web-based job portal project that allows recruiters to publish vacancies and enables job seekers to search and apply for opportunities. The platform also includes dashboard functionality for both user types to manage activity and track engagement.
+Rebuilt from legacy PHP 5 `mysql_connect()` scripts into a **secure, zero-config PHP 8.3 job portal** using **PDO prepared statements**, **bcrypt password hashing**, **CSRF tokens**, and **SQLite** (with optional MySQL DSN env var).
 
-## About
+## Security & Architecture Upgrades
+- Replaced removed PHP 5 `mysql_connect()` with **PDO (`sqlite` default, `CAREERHUB_DSN` for MySQL/Postgres)**.
+- Added **`password_hash()` / `password_verify()`** authentication + `session_regenerate_id(true)`.
+- Added **CSRF tokens** on every POST mutation and **`htmlspecialchars()`** output escaping.
+- Role-based dashboards: **Job Seekers** (filter, apply, track status) & **Employers** (post roles, update applicant pipeline).
+- Pre-seeded realistic demo jobs & accounts out of the box.
+- Automated **PHP 8.3 syntax lint + smoke test CI** via GitHub Actions.
 
-This project was built as a practical recruitment platform that brings together employer-side job posting and candidate-side job discovery in one workflow. It is positioned as a student full-stack project demonstrating database-backed user flows and role-based portal behavior.
+## Quickstart
 
-## Core Features
+```bash
+php -S 127.0.0.1:8000 -t public
+```
 
-- recruiter login and job posting workflow
-- job seeker registration and application flow
-- searchable job listings by specialization
-- dashboard views for recruiters and applicants
+Open `http://127.0.0.1:8000`.
 
-## Tech Stack
+### Demo Accounts
+- **Seeker:** `seeker@careerhub.local` / `DemoSeeker!2026`
+- **Employer:** `employer@careerhub.local` / `DemoEmployer!2026`
 
-- PHP
-- SQL
-- MySQL
-- Adobe Dreamweaver
+## Tests
 
-## Local Setup
-
-To run the project locally, place the repository inside a PHP server environment such as XAMPP, WAMP, or MAMP and configure the database connection in `db.connect.php`.
-
-Typical local workflow:
-
-1. Import the required database into MySQL.
-2. Update database credentials in `db.connect.php`.
-3. Serve the project through your local PHP server.
-4. Open `index.php` in the browser.
-
-## Project Goal
-
-To create a functional online hiring platform that simplifies the connection between recruiters and job seekers.
-
-## Future Improvements
-
-- improve UI consistency and modernize the visual design
-- add profile management and resume upload enhancements
-- include advanced search and filtering
-- strengthen validation and security practices
+```bash
+php tests/smoke.php
+```
