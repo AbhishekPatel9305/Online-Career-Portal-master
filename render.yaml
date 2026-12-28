@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: careerhub-php
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /

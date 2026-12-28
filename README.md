@@ -27,3 +27,12 @@ Open `http://127.0.0.1:8000`.
 ```bash
 php tests/smoke.php
 ```
+## Deployment
+
+- **Render (Docker, free tier):** [Deploy to Render](https://render.com/deploy?repo=https://github.com/AbhishekPatel9305/Online-Career-Portal-master)
+- **Local Docker:**
+
+```bash
+docker build -t careerhub-php .
+docker run --rm -p 8080:8080 careerhub-php
+```
